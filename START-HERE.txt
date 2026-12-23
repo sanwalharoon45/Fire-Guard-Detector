@@ -1,0 +1,55 @@
+============================================================
+ FireGuard - AI Fire and Smoke Detection System
+ START HERE (simple steps)
+============================================================
+
+ON WINDOWS COMPUTER
+-------------------
+1. Install Python from python.org
+   IMPORTANT: tick "Add Python to PATH" during install.
+2. Unzip this file.
+3. Open the unzipped folder.
+4. Double-click:  run_windows.bat
+   First time it installs packages. Wait a few minutes.
+5. When you see "Open: http://127.0.0.1:5000", open that
+   address in your browser (Chrome / Edge).
+6. Login:
+      Username: admin
+      Password: admin123
+7. TEST IT: on the dashboard, upload this file:
+      samples/sample_fire.jpg
+   You will see a red FIRE box, hear the alarm, and the
+   incident will appear in Detection History with time.
+8. Also test: samples/sample_fire.mp4  (video)
+9. LIVE CAMERA: type 0 and click "Start monitoring".
+   That is your laptop webcam. For CCTV, paste the RTSP link.
+
+ON MAC / LINUX
+--------------
+1. Open Terminal in this folder.
+2. Type:  bash run_mac_linux.sh
+3. Open http://127.0.0.1:5000  and login admin / admin123
+
+IMPORTANT NOTES
+---------------
+- Click anywhere on the dashboard once. Browsers only allow
+  alarm sound after one click. Use "Test alarm" button.
+- Change password: copy .env.example to .env and edit
+  ADMIN_PASSWORD inside it. Then restart.
+- Right now detection uses the built-in OpenCV engine, so it
+  works immediately with NO model file.
+- For the full YOLO AI engine: train a model (easy guide in
+  DATASET_AND_TRAINING.md), put best.pt in the models folder,
+  install requirements-yolo.txt, restart. Dashboard will
+  then show "Engine: YOLO".
+- Check everything:  python tools/check_setup.py
+
+TROUBLESHOOTING
+---------------
+- "py is not recognized" -> Python not installed, or PATH box
+  was not ticked. Reinstall Python from python.org.
+- Camera does not open -> close Zoom/Teams/camera app, try
+  source 1 instead of 0, allow camera permission.
+- No alarm sound -> click on the page, check Alarm is ON,
+  check computer volume.
+- Port busy -> in .env change PORT=5000 to PORT=5001.

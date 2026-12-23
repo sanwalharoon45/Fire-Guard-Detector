@@ -1,0 +1,4 @@
+# Optional, for the trained YOLO engine (models/best.pt).
+# Install AFTER requirements.txt. Pulls in PyTorch (large download).
+-r requirements.txt
+ultralytics>=8.2

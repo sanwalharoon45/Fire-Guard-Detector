@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.pytest_cache/
+data/*.db
+data/snapshots/*.jpg
+data/uploads/*
+!data/uploads/.gitkeep
+models/*.pt
+runs/
+dataset/fire-smoke/

@@ -1,0 +1,75 @@
+============================================================
+ Train the YOLO Fire/Smoke Model - SIMPLE GUIDE
+============================================================
+You have 2 choices. Choice A is easy and recommended.
+
+------------------------------------------------------------
+CHOICE A: Google Colab (FREE GPU, recommended)
+------------------------------------------------------------
+Your computer does NOT need a graphics card. Google gives
+you a free GPU in the browser.
+
+1. Make a free Kaggle account:  kaggle.com  (Sign up)
+2. Open:  colab.research.google.com
+   Login with your Google account.
+3. Click "Upload" and upload this file from the project:
+      Train_YOLO_Fire_Smoke_Colab.ipynb
+4. In Colab menu: Runtime -> Change runtime type ->
+   Hardware accelerator -> T4 GPU -> Save
+5. Run the cells one by one, top to bottom.
+   Click the play button on the left of each cell.
+   Wait for each cell to finish before the next.
+6. Step 3 downloads the dataset from Kaggle automatically.
+   If it asks for Kaggle login/token, follow its link.
+   If it fails, use Step 3B in the notebook (upload zip).
+7. Step 5 is training. 50 epochs takes about 1-3 hours
+   on free T4 GPU. Keep the browser tab open.
+   TIP: first try epochs=10 for a quick test, then do 50.
+8. Step 7 downloads 2 files to your computer:
+      best.pt                <- your trained model
+      training-results.zip   <- graphs for FYP report
+9. Copy best.pt into the FireGuard "models" folder.
+10. In project folder run:
+      pip install -r requirements-yolo.txt
+    Then run the system. Dashboard must say: Engine: YOLO
+
+------------------------------------------------------------
+CHOICE B: Your own Windows computer
+------------------------------------------------------------
+Only good if your computer has an NVIDIA graphics card.
+Without GPU, training 21,000 images can take many hours
+or days on CPU. Use Choice A instead.
+
+1. Download dataset (free Kaggle account):
+   https://www.kaggle.com/datasets/sayedgamal99/smoke-fire-detection-yolo
+2. Unzip it into:  dataset/fire-smoke/
+   You need train/images, val/images (or valid), test/images
+3. Edit dataset/data.yaml:
+   - check folder names (val or valid)
+   - names must be ['smoke', 'fire'] for this dataset
+     (0=smoke, 1=fire - do not change the order!)
+4. Open terminal in project folder and run:
+      pip install -r requirements-yolo.txt
+      python tools/train_yolo.py --data dataset/data.yaml --epochs 50
+5. When finished, best.pt is copied to models/ for you.
+6. Run the system. Dashboard must say: Engine: YOLO
+
+------------------------------------------------------------
+COMMON PROBLEMS
+------------------------------------------------------------
+- Colab disconnects -> free Colab can disconnect if tab is
+  closed/idle. Keep tab open during training.
+- "CUDA out of memory" -> in notebook change batch=16 to
+  batch=8 and run training cell again.
+- Kaggle download fails -> use Step 3B (manual zip upload).
+- Dashboard still says heuristic -> best.pt is not in
+  models folder, or requirements-yolo.txt not installed,
+  or you did not restart app.py. Run:
+      python tools/check_setup.py
+- Classes look swapped (fire called smoke) -> names order
+  in data.yaml does not match dataset. For D-Fire dataset
+  it is ['smoke', 'fire'].
+
+After training, send Muse a screenshot of the final
+accuracy (mAP / precision / recall) and I will help you
+connect best.pt and write the results for your report.
